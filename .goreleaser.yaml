@@ -1,68 +1,32 @@
-project_name: vi-mongo
 version: 2
-
-before:
-  hooks:
-    - go mod tidy
-    - go generate ./...
+project_name: vi-mongo-jurassic
+dist: dist/releases
 
 builds:
-  - env:
-      - CGO_ENABLED=0
-    goos:
-      - linux
-      - darwin
-      - windows
-    goarch:
-      - amd64
-      - arm64
-    flags:
-      - -trimpath
+  - binary: vimongo-jurassic
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath, -mod=readonly]
     ldflags:
       - -s -w
-      - -X github.com/kopecmaciej/vi-mongo/internal/build.Version={{.Tag}}
+      - -X github.com/pacoVela/vi-mongo-jurassic/internal/build.Version=v{{ .Version }}
 
 archives:
-  - formats: ['tar.gz']
-    name_template: >-
-      {{ .ProjectName }}_
-      {{- title .Os }}_
-      {{- if eq .Arch "amd64" }}x86_64
-      {{- else if eq .Arch "386" }}i386
-      {{- else }}{{ .Arch }}{{ end }}
-      {{- if .Arm }}v{{ .Arm }}{{ end }}
+  - formats: [tar.gz]
+    name_template: 'vimongo-jurassic_{{ .Os }}_{{ .Arch }}'
     format_overrides:
-    - goos: windows
-      formats: ['zip']
+      - goos: windows
+        formats: [zip]
+    files: [LICENSE, README.md, NOTICE]
 
-changelog:
-  sort: asc
-  filters:
-    exclude:
-      - '^docs:'
-      - '^test:'
-      - '^ci:'
-  groups:
-    - title: '🎉 New Features'
-      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
-      order: 0
-    - title: '🐛 Bug Fixes'
-      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
-      order: 1
-    - title: '🔧 Maintenance'
-      regexp: '^.*?(chore|refactor)(\([[:word:]]+\))??!?:.+$'
-      order: 2
-    - title: '💅 Styling'
-      regexp: '^.*?style(\([[:word:]]+\))??!?:.+$'
-      order: 3
-    - title: '💡 Documentation'
-      regexp: '^.*?docs(\([[:word:]]+\))??!?:.+$'
-      order: 4
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
 
 release:
   github:
-    owner: kopecmaciej
-    name: vi-mongo
-
-checksum:
-  name_template: "{{ .ProjectName }}_checksum_sha256.txt"
+    owner: pacoVela
+    name: vi-mongo-jurassic
+  prerelease: auto
+  mode: keep-existing

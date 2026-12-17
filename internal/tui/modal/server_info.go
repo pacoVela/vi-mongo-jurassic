@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/mongo"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/core"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/primitives"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/mongo"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/core"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/primitives"
 )
 
 const ServerInfoModalId = "ServerInfoModal"

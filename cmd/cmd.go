@@ -7,10 +7,10 @@ import (
 
 	"fmt"
 
-	"github.com/kopecmaciej/vi-mongo/internal/build"
-	"github.com/kopecmaciej/vi-mongo/internal/config"
-	"github.com/kopecmaciej/vi-mongo/internal/tui"
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/build"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
@@ -28,7 +28,7 @@ var (
 	encryptionKeyPath string
 	jumpInto          string
 	rootCmd           = &cobra.Command{
-		Use:   "vi-mongo",
+		Use:   "vimongo-jurassic",
 		Short: "MongoDB TUI client",
 		Long:  `A Terminal User Interface (TUI) client for MongoDB`,
 		Run:   runApp,
@@ -44,7 +44,7 @@ func Execute() error {
 }
 
 func init() {
-	rootCmd.PersistentFlags().StringVarP(&cfgFile, "config", "c", "", "config file (default is $HOME/.config/vi-mongo/config.yaml)")
+	rootCmd.PersistentFlags().StringVarP(&cfgFile, "config", "c", "", "config file (default is $HOME/.config/vimongo-jurassic/config.yaml)")
 	rootCmd.Flags().BoolVarP(&showVersion, "version", "v", false, "Show version")
 	rootCmd.Flags().BoolVarP(&debug, "debug", "d", false, "Enable debug mode")
 	rootCmd.Flags().BoolVarP(&welcomePage, "welcome-page", "w", false, "Show welcome page on startup")

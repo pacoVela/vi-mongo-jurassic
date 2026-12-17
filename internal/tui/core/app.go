@@ -2,9 +2,9 @@ package core
 
 import (
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/config"
-	"github.com/kopecmaciej/vi-mongo/internal/manager"
-	"github.com/kopecmaciej/vi-mongo/internal/mongo"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/manager"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/mongo"
 	"github.com/rs/zerolog/log"
 )
 

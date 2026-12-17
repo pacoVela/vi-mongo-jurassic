@@ -1,11 +1,11 @@
 $ErrorActionPreference = "Stop"
 
-$Repo = "kopecmaciej/vi-mongo"
-$BinName = "vi-mongo.exe"
+$Repo = "pacoVela/vi-mongo-jurassic"
+$BinName = "vimongo-jurassic.exe"
 
 function Get-Arch {
     switch ($env:PROCESSOR_ARCHITECTURE) {
-        "AMD64" { return "x86_64" }
+        "AMD64" { return "amd64" }
         "ARM64" { return "arm64" }
         default { throw "unsupported arch: $env:PROCESSOR_ARCHITECTURE" }
     }
@@ -13,17 +13,17 @@ function Get-Arch {
 
 $Arch = Get-Arch
 
-$Version = $env:VI_MONGO_VERSION
+$Version = $env:VIMONGO_JURASSIC_VERSION
 if (-not $Version) {
     Write-Host "fetching latest release tag..."
     $Version = (Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest").tag_name
     if (-not $Version) { throw "could not determine latest version" }
 }
 
-$Asset = "vi-mongo_Windows_$Arch.zip"
+$Asset = "vimongo-jurassic_windows_$Arch.zip"
 $Url = "https://github.com/$Repo/releases/download/$Version/$Asset"
 
-$Dest = if ($env:VI_MONGO_INSTALL_DIR) { $env:VI_MONGO_INSTALL_DIR } else { "$env:LOCALAPPDATA\vi-mongo" }
+$Dest = if ($env:VIMONGO_JURASSIC_INSTALL_DIR) { $env:VIMONGO_JURASSIC_INSTALL_DIR } else { "$env:LOCALAPPDATA\vimongo-jurassic" }
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
 
 $Tmp = (New-Item -ItemType Directory -Path (Join-Path ([System.IO.Path]::GetTempPath()) ([System.Guid]::NewGuid()))).FullName
@@ -32,8 +32,16 @@ try {
     Write-Host "downloading $Asset ($Version)..."
     Invoke-WebRequest -Uri $Url -OutFile $ZipPath
 
+    $Checksums = Join-Path $Tmp "checksums.txt"
+    Invoke-WebRequest -Uri "https://github.com/$Repo/releases/download/$Version/checksums.txt" -OutFile $Checksums
+    $Digest = (Get-FileHash -Algorithm SHA256 $ZipPath).Hash
+    if (-not (Select-String -Path $Checksums -Pattern ("^$Digest\s+" + [regex]::Escape($Asset) + '$') -Quiet)) {
+        throw "SHA-256 mismatch for $Asset"
+    }
+
     Write-Host "installing to $Dest..."
-    Expand-Archive -Path $ZipPath -DestinationPath $Dest -Force
+    Expand-Archive -Path $ZipPath -DestinationPath "$Tmp/extracted"
+    Copy-Item "$Tmp/extracted/$BinName" -Destination $Dest -Force
 } finally {
     Remove-Item -Recurse -Force $Tmp
 }

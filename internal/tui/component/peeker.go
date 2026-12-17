@@ -3,11 +3,11 @@ package component
 import (
 	"context"
 
-	"github.com/kopecmaciej/vi-mongo/internal/manager"
-	"github.com/kopecmaciej/vi-mongo/internal/mongo"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/core"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/modal"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/primitives"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/manager"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/mongo"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/core"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/modal"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/primitives"
 	"github.com/rs/zerolog/log"
 
 	"github.com/atotto/clipboard"

@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/gdamore/tcell/v2"
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 	"gopkg.in/yaml.v3"
 )
 

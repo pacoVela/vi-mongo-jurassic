@@ -1,13 +1,13 @@
 #!/bin/sh
 set -eu
 
-REPO="kopecmaciej/vi-mongo"
-BIN_NAME="vi-mongo"
+REPO="pacoVela/vi-mongo-jurassic"
+BIN_NAME="vimongo-jurassic"
 
 detect_os() {
 	case "$(uname -s)" in
-		Linux)  echo "Linux" ;;
-		Darwin) echo "Darwin" ;;
+		Linux)  echo "linux" ;;
+		Darwin) echo "darwin" ;;
 		MINGW*|MSYS*|CYGWIN*) echo "Windows" ;;
 		*) echo "unsupported" ;;
 	esac
@@ -15,9 +15,8 @@ detect_os() {
 
 detect_arch() {
 	case "$(uname -m)" in
-		x86_64|amd64) echo "x86_64" ;;
+		x86_64|amd64) echo "amd64" ;;
 		arm64|aarch64) echo "arm64" ;;
-		i386|i686) echo "i386" ;;
 		*) echo "unsupported" ;;
 	esac
 }
@@ -34,7 +33,7 @@ if [ "$OS" = "Windows" ]; then
 	err "use a release artifact directly on Windows: https://github.com/${REPO}/releases"
 fi
 
-VERSION="${VI_MONGO_VERSION:-}"
+VERSION="${VIMONGO_JURASSIC_VERSION:-}"
 if [ -z "$VERSION" ]; then
 	info "fetching latest release tag…"
 	VERSION=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
@@ -42,11 +41,11 @@ if [ -z "$VERSION" ]; then
 	[ -n "$VERSION" ] || err "could not determine latest version"
 fi
 
-ASSET="vi-mongo_${OS}_${ARCH}.tar.gz"
+ASSET="vimongo-jurassic_${OS}_${ARCH}.tar.gz"
 URL="https://github.com/${REPO}/releases/download/${VERSION}/${ASSET}"
 
-if [ -n "${VI_MONGO_INSTALL_DIR:-}" ]; then
-	INSTALL_DIR="$VI_MONGO_INSTALL_DIR"
+if [ -n "${VIMONGO_JURASSIC_INSTALL_DIR:-}" ]; then
+	INSTALL_DIR="$VIMONGO_JURASSIC_INSTALL_DIR"
 elif [ -w "/usr/local/bin" ] 2>/dev/null; then
 	INSTALL_DIR="/usr/local/bin"
 elif [ -d "$HOME/.local/bin" ]; then
@@ -62,12 +61,18 @@ trap 'rm -rf "$TMP"' EXIT
 info "downloading ${ASSET} (${VERSION})…"
 curl -fsSL "$URL" -o "${TMP}/${ASSET}" || err "download failed: $URL"
 
-info "extracting…"
-tar -xzf "${TMP}/${ASSET}" -C "$TMP"
+curl -fsSL "${URL%/*}/checksums.txt" -o "$TMP/checksums.txt"
+expected=$(awk -v file="$ASSET" '$2 == file { print $1 }' "$TMP/checksums.txt")
+[ -n "$expected" ] || err "missing checksum for $ASSET"
+if command -v sha256sum >/dev/null 2>&1; then
+	actual=$(sha256sum "$TMP/$ASSET")
+else
+	actual=$(shasum -a 256 "$TMP/$ASSET")
+fi
+[ "${actual%% *}" = "$expected" ] || err "SHA-256 mismatch for $ASSET"
 
-# goreleaser wraps the binary in a subdirectory named after the archive
-BIN_PATH=$(find "$TMP" -name "$BIN_NAME" -type f | head -n1)
-[ -n "$BIN_PATH" ] || err "binary not found in archive"
+tar -xzf "$TMP/$ASSET" -C "$TMP" "$BIN_NAME"
+BIN_PATH="$TMP/$BIN_NAME"
 chmod +x "$BIN_PATH"
 
 info "installing to ${INSTALL_DIR}…"

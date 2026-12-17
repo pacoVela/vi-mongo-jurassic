@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-BIN_NAME="vi-mongo"
+BIN_NAME="vimongo-jurassic"
 
 err() { printf 'error: %s\n' "$*" >&2; exit 1; }
 info() { printf '%s\n' "$*"; }
@@ -32,11 +32,11 @@ fi
 # Fall back to OS-aware defaults when the binary is not available.
 if [ -z "$CONFIG_DIR" ]; then
 	case "$(uname -s)" in
-		Darwin) CONFIG_DIR="$HOME/Library/Application Support/vi-mongo" ;;
-		*)      CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/vi-mongo" ;;
+		Darwin) CONFIG_DIR="$HOME/Library/Application Support/vimongo-jurassic" ;;
+		*)      CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/vimongo-jurassic" ;;
 	esac
 fi
-: "${LOG_FILE:=/tmp/vi-mongo.log}"
+: "${LOG_FILE:=/tmp/vimongo-jurassic.log}"
 
 info "Vi-Mongo uninstall"
 info ""

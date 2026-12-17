@@ -19,32 +19,32 @@ go build -o vimongo-jurassic .
 ./vimongo-jurassic
 ```
 
-The installation instructions below install upstream Vi Mongo, whose driver
-in v0.3.3 requires MongoDB 3.6 or later.
-
-## Overview
-
-**Vi Mongo** is an intuitive Terminal User Interface (TUI) application, written
-in Go, designed to streamline and simplify the management of MongoDB databases.
-Emphasizing ease of use without sacrificing functionality, Vi Mongo offers a
-user-friendly command-line experience for database administrators and developers
-alike.
-
-Visit [vi-mongo.com](https://vi-mongo.com) for more information.
-
-![aggregations](./assets/aggregations.webp)
-
 ## Installation
 
-To quickly install use:
+Download the archive for your system and `checksums.txt` from the
+[Jurassic releases](https://github.com/pacoVela/vi-mongo-jurassic/releases).
+Choose `amd64` for Intel/AMD x86-64 or `arm64` for Apple Silicon and other
+64-bit ARM systems. Linux and macOS (`darwin`) use tar.gz, Windows uses zip.
 
-```sh
-curl -fsSL https://vi-mongo.com/install.sh | sh
-```
+Compare the archive's SHA-256 with its entry in `checksums.txt` before extracting.
+Use `sha256sum` on Linux, `shasum -a 256` on macOS or `Get-FileHash` in PowerShell.
+Put `vimongo-jurassic` (Windows: `vimongo-jurassic.exe`) on your PATH.
+Run `vimongo-jurassic --paths` to locate the separate Jurassic configuration.
 
-To install Vi Mongo via brew, yay or from source follow the instructions on the [installation page](https://vi-mongo.com/docs/installation).
+## Releases
 
-If you are using [Neovim](https://neovim.io/) you can install the plugin from [nvim-plugin](https://github.com/kopecmaciej/vi-mongo.nvim)
+Run `go test ./...` and `make snapshot` with GoReleaser v2 to build all six
+archives in `dist/releases/` without publishing. Pushing a SemVer tag such as
+`v1.0.0` to this repository runs the tests and publishes the archives and
+SHA-256 checksums via GitHub Actions. Tags such as `v1.0.0-rc.1` create
+prereleases. The workflow uses the built-in GitHub token.
+
+## Attribution
+
+Based on [Vi Mongo](https://github.com/kopecmaciej/vi-mongo) by kopecmaciej
+and contributors, distributed under the Apache License 2.0. See LICENSE and NOTICE.
+
+![aggregations](./assets/aggregations.webp)
 
 ## Features
 
@@ -80,22 +80,8 @@ If you are using [Neovim](https://neovim.io/) you can install the plugin from [n
   version control. Passwords can do the same with `${VAR}` (braces required,
   e.g. `mongodb://user:${MONGO_PASS}@host`).
 
-## List of features to be implemented
-
-[vi-mongo.com/docs/roadmap](https://vi-mongo.com/docs/roadmap)
-
 ## Contributing
 
-All contributions are welcome!
-
-1. Create an issue
-2. Fork the repository
-3. Go with the flow
-
-If possible please write tests for your changes.
-
-## Issues
-
-For now all issues are resolved, but if you find any new issues, please report
-them in the [GitHub Issues](https://github.com/kopecmaciej/vi-mongo/issues)
-page.
+Report issues and propose changes in the
+[Jurassic repository](https://github.com/pacoVela/vi-mongo-jurassic/issues).
+Please include tests where possible.

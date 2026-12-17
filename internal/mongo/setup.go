@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/kopecmaciej/vi-mongo/internal/config"
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"

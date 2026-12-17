@@ -1,4 +1,4 @@
-module github.com/kopecmaciej/vi-mongo
+module github.com/pacoVela/vi-mongo-jurassic
 
 go 1.22.1
 

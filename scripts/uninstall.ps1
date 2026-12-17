@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$BinName = "vi-mongo.exe"
+$BinName = "vimongo-jurassic.exe"
 
 function Confirm-Action($Prompt) {
     $answer = Read-Host "$Prompt [y/N]"
@@ -27,8 +27,8 @@ if ($BinPath) {
 }
 
 # Fall back to OS-aware defaults when the binary is not available.
-if (-not $ConfigDir) { $ConfigDir = "$env:LOCALAPPDATA\vi-mongo" }
-if (-not $LogFile) { $LogFile = Join-Path ([System.IO.Path]::GetTempPath()) "vi-mongo.log" }
+if (-not $ConfigDir) { $ConfigDir = "$env:LOCALAPPDATA\vimongo-jurassic" }
+if (-not $LogFile) { $LogFile = Join-Path ([System.IO.Path]::GetTempPath()) "vimongo-jurassic.log" }
 
 Write-Host "Vi-Mongo uninstall"
 Write-Host ""

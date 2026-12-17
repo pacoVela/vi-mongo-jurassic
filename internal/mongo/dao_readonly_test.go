@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/kopecmaciej/vi-mongo/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 )

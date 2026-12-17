@@ -11,7 +11,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 	"github.com/rs/zerolog/log"
 	"gopkg.in/yaml.v3"
 )

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kopecmaciej/vi-mongo/cmd"
+	"github.com/pacoVela/vi-mongo-jurassic/cmd"
 )
 
 func main() {

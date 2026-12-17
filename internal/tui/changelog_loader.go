@@ -1,9 +1,9 @@
 package tui
 
 import (
-	"github.com/kopecmaciej/vi-mongo/assets"
-	"github.com/kopecmaciej/vi-mongo/internal/config"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/modal"
+	"github.com/pacoVela/vi-mongo-jurassic/assets"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/modal"
 	"gopkg.in/yaml.v3"
 )
 

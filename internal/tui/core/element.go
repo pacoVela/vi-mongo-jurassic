@@ -4,8 +4,8 @@ import (
 	"sync"
 
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/manager"
-	"github.com/kopecmaciej/vi-mongo/internal/mongo"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/manager"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/mongo"
 )
 
 // BaseElement is a base struct for all visable elements.

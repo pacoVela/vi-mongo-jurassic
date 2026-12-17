@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kopecmaciej/vi-mongo/internal/build"
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/build"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 	"github.com/rs/zerolog/log"
 	"gopkg.in/yaml.v3"
 )
@@ -22,7 +22,7 @@ const (
 )
 
 var (
-	LogPath          = filepath.Join(os.TempDir(), "vi-mongo.log")
+	LogPath          = filepath.Join(os.TempDir(), "vimongo-jurassic.log")
 	EncryptionKey    = ""
 	passwordEnvRegex = regexp.MustCompile(`^\$\{(\w+)\}$`) // ${VAR}
 )

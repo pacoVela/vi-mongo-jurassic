@@ -47,13 +47,13 @@ func PrintEncryptionKeyInstructions() {
 		return
 	}
 
-	fmt.Println("Encryption key successfully generated for vi-mongo:")
+	fmt.Println("Encryption key successfully generated for vimongo-jurassic:")
 	fmt.Println(key)
 	fmt.Println("\nPlease store this key securely using one of the following methods:")
 
 	fmt.Println("- Set it as an environment variable: VI_MONGO_SECRET_KEY")
 	fmt.Println("- Save it to a file and reference the path in the config file")
-	fmt.Println("  or use the CLI option: vi-mongo --secret-key=/path/to/key")
+	fmt.Println("  or use the CLI option: vimongo-jurassic --key-path=/path/to/key")
 }
 
 func GetEncryptionKey() string {

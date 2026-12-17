@@ -69,7 +69,7 @@ func main() {
 }
 
 func defaultJSONPath() string {
-	configDir, err := xdg.ConfigFile("vi-mongo")
+	configDir, err := xdg.ConfigFile("vimongo-jurassic")
 	if err != nil {
 		return "keybindings.json"
 	}

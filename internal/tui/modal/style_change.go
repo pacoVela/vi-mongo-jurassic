@@ -2,9 +2,9 @@ package modal
 
 import (
 	"github.com/gdamore/tcell/v2"
-	"github.com/kopecmaciej/vi-mongo/internal/config"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/core"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/primitives"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/core"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/primitives"
 )
 
 const (

@@ -6,13 +6,13 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/build"
-	"github.com/kopecmaciej/vi-mongo/internal/config"
-	"github.com/kopecmaciej/vi-mongo/internal/mongo"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/core"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/modal"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/page"
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/build"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/mongo"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/core"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/modal"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/page"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 	"github.com/rs/zerolog/log"
 )
 

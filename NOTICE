@@ -1,0 +1,4 @@
+Vi Mongo Jurassic is a modified distribution of Vi Mongo by kopecmaciej
+and contributors (https://github.com/kopecmaciej/vi-mongo).
+The Jurassic fork adapts MongoDB compatibility, application paths and
+release packaging. Distributed under the Apache License, Version 2.0.

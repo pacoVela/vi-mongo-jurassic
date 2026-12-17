@@ -6,9 +6,9 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/manager"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/core"
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/manager"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/core"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 )
 
 const (

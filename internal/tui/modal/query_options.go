@@ -7,8 +7,8 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/mongo"
-	"github.com/kopecmaciej/vi-mongo/internal/tui/core"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/mongo"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/tui/core"
 )
 
 const (

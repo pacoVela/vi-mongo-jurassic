@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/kopecmaciej/vi-mongo/internal/util"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/util"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 

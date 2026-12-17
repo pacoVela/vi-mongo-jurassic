@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	ConfigDir = "vi-mongo"
+	ConfigDir = "vimongo-jurassic"
 	FileMode  = 0600
 )
 

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kopecmaciej/vi-mongo/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
 
 	"github.com/rs/zerolog/log"
 	"go.mongodb.org/mongo-driver/bson"

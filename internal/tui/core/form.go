@@ -2,7 +2,7 @@ package core
 
 import (
 	"github.com/kopecmaciej/tview"
-	"github.com/kopecmaciej/vi-mongo/internal/config"
+	"github.com/pacoVela/vi-mongo-jurassic/internal/config"
 )
 
 type Form struct {
