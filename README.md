@@ -4,6 +4,24 @@
 
 ---
 
+## Vi Mongo Jurassic — MongoDB compatibility
+
+This fork uses the [MongoDB Go driver v1.10.6](https://github.com/mongodb/mongo-go-driver/blob/v1.10.6/README.md#requirements),
+which supports MongoDB 2.6 and later. We tested **MongoDB 3.2.17** by listing
+collections, browsing documents and counting results. Other server versions
+and write operations remain untested. Features that require newer MongoDB
+commands may be unavailable on older servers.
+
+Build Jurassic from this checkout with Go 1.22.1 or later:
+
+```sh
+go build -o vimongo-jurassic .
+./vimongo-jurassic
+```
+
+The installation instructions below install upstream Vi Mongo, whose driver
+in v0.3.3 requires MongoDB 3.6 or later.
+
 ## Overview
 
 **Vi Mongo** is an intuitive Terminal User Interface (TUI) application, written
